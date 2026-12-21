@@ -1,5 +1,58 @@
 # Changelog
 
+## [VL-02] Split domain repositories — 2026-12-21
+
+**Files**
+- `lib/domain/repositories/heart_rate_device_repository.dart` — created: moved HeartRateDeviceRepository from repositories.dart
+- `lib/domain/repositories/pairing_tag_reader.dart` — created: moved PairingTagReader from repositories.dart
+- `lib/domain/repositories/device_catalog_repository.dart` — created: moved DeviceCatalogRepository from repositories.dart
+- `lib/domain/repositories/session_repository.dart` — created: moved SessionRepository from repositories.dart
+- `lib/domain/repositories/repositories.dart` — deleted: types now live in one file each
+
+**Notes**
+- Behavior unchanged; file-per-repository only.
+
+**Commit**
+`refactor(domain): split repository interfaces into separate files (VL-02)`
+
+## [VL-02] Split device entities — 2026-12-21
+
+**Files**
+- `lib/domain/entities/discovered_device.dart` — created: moved DiscoveredDevice from device.dart
+- `lib/domain/entities/link_state.dart` — created: moved LinkState from device.dart
+- `lib/domain/entities/device_profile.dart` — created: moved DeviceProfile from device.dart
+- `lib/domain/entities/session_summary.dart` — created: moved SessionSummary from device.dart
+- `lib/domain/entities/device.dart` — deleted: types now live in one file each
+
+**Notes**
+- Behavior unchanged; file-per-entity only.
+
+**Commit**
+`refactor(domain): split device types into separate entity files (VL-02)`
+
+## [VL-02] Device domain types — 2026-12-21
+
+**Files**
+- `lib/domain/entities/device.dart` — created: DiscoveredDevice, LinkState, DeviceProfile, SessionSummary
+
+**Notes**
+- DeviceProfile.fallback uses alertLowBpm 45 / alertHighBpm 120 with empty model and manufacturer.
+- SessionSummary.toJson writes startedAt and endedAt as UTC ISO-8601 strings.
+
+**Commit**
+`feat(domain): add device discovery, link, profile, and session types (VL-02)`
+
+## [VL-02] HeartRateSample entity — 2026-12-21
+
+**Files**
+- `lib/domain/entities/heart_rate_sample.dart` — created: Equatable sample with bpm, at, rrIntervalsMs, sensorContact, energyExpendedKj
+
+**Notes**
+- `at` is phone receive time for the 60-second window; `sensorContact` is null when the sensor does not report skin contact; `energyExpendedKj` is optional per the Bluetooth Heart Rate spec.
+
+**Commit**
+`feat(domain): add HeartRateSample entity (VL-02)`
+
 ## [VL-01] Material UI import for CI — 2025-12-21
 
 **Files**
