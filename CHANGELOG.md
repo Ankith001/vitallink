@@ -1,5 +1,17 @@
 # Changelog
 
+## [VL-01] Material UI import for CI — 2025-12-21
+
+**Files**
+- `lib/main.dart` — changed: import `package:material_ui/material_ui.dart` instead of deprecated `flutter/material.dart`
+- `pubspec.yaml` — changed: add `material_ui` dependency (Flutter 3.50+ stable CI)
+
+**Notes**
+- GitHub Actions `flutter-action` stable channel reports `deprecated_member_use` on the in-SDK Material library; standalone package clears analyze.
+
+**Commit**
+`fix(kickoff): migrate to material_ui for Flutter 3.50 analyze (VL-01)`
+
 ## [VL-01] Kickoff — 2025-12-21
 
 **Files**
