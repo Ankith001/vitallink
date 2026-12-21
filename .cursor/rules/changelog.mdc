@@ -1,0 +1,25 @@
+---
+description: Log every code change to CHANGELOG.md
+alwaysApply: true
+---
+
+After completing any task that creates, changes or deletes files in this project:
+
+1. Append an entry to CHANGELOG.md in the project root (create the file if it does not exist). Newest entry goes at the TOP, under the title.
+2. Use exactly this format:
+
+## [VL-XX] <short title> — YYYY-MM-DD
+
+**Files**
+- `path/to/file` — created | changed | deleted: one line on why
+
+**Notes**
+- Any decision, trade-off or follow-up worth remembering (skip if none)
+
+**Commit**
+`<type>(<scope>): <summary> (VL-XX)`
+
+3. Take the ticket ID from my prompt or branch name. If there is none, use [chore].
+4. The commit line must follow Conventional Commits (feat, fix, test, refactor, docs, chore, ci).
+5. Never rewrite or delete older entries.
+6. Do not log changes to CHANGELOG.md itself.
